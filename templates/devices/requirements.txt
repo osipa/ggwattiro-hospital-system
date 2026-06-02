@@ -1,0 +1,11 @@
+Django>=4.2
+mysqlclient
+psycopg2-binary
+dj-database-url
+gunicorn
+whitenoise
+django-crispy-forms
+crispy-bootstrap5
+pillow
+xhtml2pdf
+reportlab

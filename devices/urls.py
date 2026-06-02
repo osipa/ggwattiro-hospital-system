@@ -23,5 +23,6 @@ urlpatterns = [
     path('device/<str:device_id>/edit/', views.device_edit, name='device_edit'),
     path('device/<str:device_id>/delete/', views.device_delete, name='device_delete'),
     path('device/<str:device_id>/maintenance/add/', views.maintenance_add, name='maintenance_add'),
-    path('device/<str:device_id>/report/pdf/', views.device_report_pdf, name='device_report_pdf'),  # NEW LINE
+    path('device/<str:device_id>/report/pdf/', views.device_report_pdf, name='device_report_pdf'), 
+    path('setup/', views.setup_database, name='setup'), 
 ]

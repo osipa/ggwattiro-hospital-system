@@ -217,3 +217,31 @@ def device_report_pdf(request, device_id):
     if pisa_status.err:
         return HttpResponse('We had some errors <pre>' + html + '</pre>')
     return response
+    from django.views.decorators.csrf import csrf_exempt
+from django.http import JsonResponse
+
+@csrf_exempt
+def setup_database(request):
+    secret = request.GET.get('secret')
+    if secret != 'ggwattiro2024':
+        return JsonResponse({'error': 'Invalid secret'}, status=403)
+    
+    from django.contrib.auth.models import User
+    from devices.models import Department
+    
+    results = []
+    
+    # Create workshop user
+    user, created = User.objects.get_or_create(username='ggwattiroworkshop')
+    if created:
+        user.set_password('ggwattiroworkshop')
+        user.save()
+        results.append(f"User created: {created}")
+    
+    # Add departments
+    departments = ['OPD', 'Radiology', 'Neonate', 'Dental Department', 'Emergency and Trauma', 'Lab', 'PR1', 'PR2', 'PR3', 'PR4', 'Workshop', 'Lower Wing', 'Hospital Plant', 'Theatre']
+    for dept in departments:
+        obj, created = Department.objects.get_or_create(name=dept)
+        results.append(f"Department {dept}: {'created' if created else 'exists'}")
+    
+    return JsonResponse({'status': 'success', 'results': results})
