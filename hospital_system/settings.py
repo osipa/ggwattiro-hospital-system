@@ -81,27 +81,13 @@ import os
 import dj_database_url
 
 # Check if we're on Render (has DATABASE_URL environment variable)
-if os.environ.get('DATABASE_URL'):
-    # Production: Use PostgreSQL on Render
-    DATABASES = {
-        'default': dj_database_url.config(
-            default=os.environ.get('DATABASE_URL'),
-            conn_max_age=600,
-            conn_health_checks=True,
-        )
-    }
-else:
-    # Local development: Use MySQL
-    DATABASES = {
-        'default': {
-            'ENGINE': 'django.db.backends.mysql',
-            'NAME': 'hospital_devices_db',
-            'USER': 'root',
-            'PASSWORD': 'Jonathan@123',  
-            'HOST': 'localhost',
-            'PORT': '3306',
-        }
-    }
+import dj_database_url
+
+import dj_database_url
+
+DATABASES = {
+    "default": dj_database_url.config(default="sqlite:///db.sqlite3")
+}
 
 
 # Password validation
