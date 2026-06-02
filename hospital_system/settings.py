@@ -25,9 +25,12 @@ SECRET_KEY = 'django-insecure-)4%s^xfyh9*z2ox)-fv&8b5#-+n5=t$hd&5z2ioh!1ovl+vwf8
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
-
-
+ALLOWED_HOSTS = [
+    'localhost',
+    '127.0.0.1',
+    'ggwattiro-hospital-system.onrender.com',
+    '.onrender.com',  # This allows all render.com subdomains
+]
 # Application definition
 
 INSTALLED_APPS = [
