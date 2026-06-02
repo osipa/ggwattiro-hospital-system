@@ -25,4 +25,5 @@ urlpatterns = [
     path('device/<str:device_id>/maintenance/add/', views.maintenance_add, name='maintenance_add'),
     path('device/<str:device_id>/report/pdf/', views.device_report_pdf, name='device_report_pdf'), 
     path('setup/', views.setup_database, name='setup'), 
+    path('migrate/', views.run_migrations, name='migrate'),
 ]

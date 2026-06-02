@@ -247,3 +247,26 @@ def setup_database(request):
         results.append(f"Department {dept}: {'created' if created else 'exists'}")
     
     return JsonResponse({'status': 'success', 'results': results})
+    from django.core.management import call_command
+from io import StringIO
+
+def run_migrations(request):
+    secret = request.GET.get('secret')
+    if secret != 'ggwattiro2024':
+        return JsonResponse({'error': 'Invalid secret'}, status=403)
+    
+    out = StringIO()
+    err = StringIO()
+    
+    try:
+        call_command('migrate', stdout=out, stderr=err)
+        return JsonResponse({
+            'status': 'success',
+            'output': out.getvalue(),
+            'errors': err.getvalue()
+        })
+    except Exception as e:
+        return JsonResponse({
+            'status': 'error',
+            'error': str(e)
+        }, status=500)
