@@ -1,0 +1,56 @@
+{% extends 'devices/base.html' %}
+
+{% block title %}Add Maintenance Record - {{ device.name }}{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header">
+                <h4 class="mb-0">
+                    <i class="fas fa-tools"></i> Add Maintenance Record for {{ device.name }}
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Maintenance Date</label>
+                        {{ form.maintenance_date }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Maintenance Type</label>
+                        {{ form.maintenance_type }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Technician Name</label>
+                        {{ form.technician_name }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Cost</label>
+                        {{ form.cost }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Notes</label>
+                        {{ form.notes }}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Next Maintenance Date</label>
+                        {{ form.next_maintenance_date }}
+                    </div>
+                    
+                    <div class="text-end mt-3">
+                        <a href="{% url 'device_detail' device.device_id %}" class="btn btn-secondary">
+                            Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Record
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
